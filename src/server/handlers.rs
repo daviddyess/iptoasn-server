@@ -25,7 +25,7 @@ pub fn create_router(store: Arc<RwLock<AsnStore>>) -> Router {
     Router::new()
         .route("/", get(index))
         .route("/health", get(health))
-        .route("/v1/as/ip/:ip", get(lookup_ip))
+        .route("/v1/as/ip/{ip}", get(lookup_ip))
         .with_state(Arc::new(state))
 }
 
