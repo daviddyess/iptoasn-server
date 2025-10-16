@@ -1,0 +1,4 @@
+listen_addr = "0.0.0.0:8080"
+database_url = "http://localhost:57000/ip2asn-combined.tsv.gz"
+refresh_interval = 120
+cache_dir = "cache"

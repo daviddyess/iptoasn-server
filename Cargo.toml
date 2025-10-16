@@ -1,0 +1,42 @@
+[package]
+name = "iptoasn-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Web framework (much nicer than raw hyper)
+axum = "0.7"
+
+# HTTP client
+reqwest = { version = "0.12", features = ["gzip"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+thiserror = "1"
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time handling
+time = { version = "0.3", features = ["formatting", "macros"] }
+
+# Compression
+flate2 = "1"
+
+# Allocator (optional but good)
+mimalloc = "0.1"
+
+toml = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
