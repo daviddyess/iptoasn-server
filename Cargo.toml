@@ -7,7 +7,7 @@ edition = "2024"
 # Async runtime
 tokio = { version = "1", features = ["full"] }
 
-# Web framework 
+# Web framework
 axum = "0.8"
 
 # HTTP client
@@ -35,6 +35,9 @@ flate2 = "1"
 mimalloc = "0.1"
 
 toml = "0.9"
+
+# CORS
+tower-http = { version = "0.6", features = ["cors"] }
 
 [profile.release]
 lto = true

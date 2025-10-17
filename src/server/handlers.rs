@@ -1,5 +1,6 @@
 use crate::database::AsnStore;
 use crate::server::response::LookupResponse;
+use axum::http::Method;
 use axum::{
     Router,
     extract::{Path, State},
@@ -10,6 +11,7 @@ use axum::{
 use std::net::IpAddr;
 use std::sync::Arc;
 use tokio::sync::RwLock;
+use tower_http::cors::{Any, CorsLayer};
 use tracing::{debug, warn};
 
 /// Application state shared across handlers
@@ -22,10 +24,15 @@ pub struct AppState {
 pub fn create_router(store: Arc<RwLock<AsnStore>>) -> Router {
     let state = AppState { store };
 
+    let cors = CorsLayer::new()
+        .allow_origin(Any) // Allow any origin
+        .allow_methods([Method::GET]); // Allow only GET
+
     Router::new()
         .route("/", get(index))
         .route("/health", get(health))
         .route("/v1/as/ip/{ip}", get(lookup_ip))
+        .layer(cors)
         .with_state(Arc::new(state))
 }
 
